@@ -1,0 +1,188 @@
+{
+  "version": "1.0",
+  "description": "Medical triage knowledge base for symptom severity assessment",
+
+  "emergency_warning_signs": [
+    "cardiac arrest or no pulse",
+    "not breathing or stopped breathing",
+    "unconscious or unresponsive",
+    "anaphylaxis or severe allergic reaction",
+    "signs of stroke: face drooping, arm weakness, speech difficulty (FAST)",
+    "sudden severe chest pain or pressure",
+    "severe respiratory distress or cyanosis (blue lips/fingertips)",
+    "uncontrolled severe bleeding",
+    "suspected spinal cord injury",
+    "worst headache of life with sudden onset",
+    "seizure in someone without prior history",
+    "suspected poisoning or overdose",
+    "severe burns covering large area",
+    "near drowning",
+    "eclampsia in pregnancy"
+  ],
+
+  "severity_levels": {
+    "Emergency": {
+      "attention_window": "< 1 hour",
+      "description": "Life-threatening condition requiring immediate emergency care",
+      "color": "red",
+      "indicators": [
+        "cardiac arrest", "not breathing", "unresponsive", "anaphylaxis",
+        "stroke symptoms", "crushing chest pain", "cyanosis", "eclampsia",
+        "severe overdose", "major trauma", "uncontrolled hemorrhage"
+      ]
+    },
+    "Urgent": {
+      "attention_window": "1–3 hours",
+      "description": "Serious condition needing rapid evaluation",
+      "color": "orange",
+      "indicators": [
+        "chest pain", "difficulty breathing", "high fever in infant under 3 months",
+        "severe abdominal pain", "head injury with vomiting or confusion",
+        "acute asthma attack", "suspected fracture", "active suicidal ideation",
+        "sudden vision loss", "severe dehydration", "eye injury",
+        "diabetic emergency", "severe allergic reaction without airway compromise"
+      ]
+    },
+    "Severe": {
+      "attention_window": "5–12 hours",
+      "description": "Significant symptoms needing prompt attention",
+      "color": "yellow",
+      "indicators": [
+        "fever above 103F (39.4C) in adults", "moderate difficulty breathing",
+        "pain rated 7-10 out of 10", "persistent vomiting or diarrhea",
+        "confusion or disorientation without known cause",
+        "suspected kidney stones", "severe migraine", "significant laceration",
+        "moderate asthma", "back pain with neurological symptoms"
+      ]
+    },
+    "Medium": {
+      "attention_window": "1–2 days",
+      "description": "Moderate symptoms requiring attention soon",
+      "color": "blue",
+      "indicators": [
+        "fever 100–103F in adults", "moderate pain 4-6 out of 10",
+        "ear pain or earache", "urinary tract infection symptoms",
+        "moderate nausea or vomiting", "rash with fever",
+        "mild to moderate dehydration", "sprain or strain",
+        "conjunctivitis with discharge", "dental pain", "mild asthma symptoms"
+      ]
+    },
+    "Low": {
+      "attention_window": "1–2 weeks",
+      "description": "Mild symptoms suitable for routine care",
+      "color": "green",
+      "indicators": [
+        "common cold symptoms", "mild pain 1-3 out of 10",
+        "localized non-spreading rash", "sore throat without swallowing difficulty",
+        "mild cough without breathing difficulty", "mild headache",
+        "general fatigue", "minor cuts or abrasions", "mild digestive upset",
+        "medication refill", "routine follow-up"
+      ]
+    }
+  },
+
+  "escalation_risk_factors": [
+    {"factor": "age over 65", "reason": "reduced physiological reserve"},
+    {"factor": "age under 2", "reason": "rapid deterioration risk"},
+    {"factor": "immunocompromised", "reason": "limited infection-fighting capacity"},
+    {"factor": "pregnancy", "reason": "risk to mother and fetus"},
+    {"factor": "diabetes", "reason": "altered presentation and healing"},
+    {"factor": "heart disease or coronary artery disease", "reason": "cardiac risk"},
+    {"factor": "COPD or chronic asthma", "reason": "reduced respiratory reserve"},
+    {"factor": "chronic kidney disease", "reason": "limited detoxification"},
+    {"factor": "anticoagulant therapy (warfarin, blood thinners)", "reason": "bleeding risk"},
+    {"factor": "history of anaphylaxis", "reason": "severe allergic reaction risk"}
+  ],
+
+  "common_conditions": [
+    {
+      "name": "Chest Pain",
+      "possible_causes": ["heart attack (MI)", "angina", "pulmonary embolism", "aortic dissection", "pneumothorax", "musculoskeletal", "GERD", "anxiety"],
+      "default_severity": "Urgent",
+      "red_flags": ["radiating to arm, jaw, or back", "associated sweating", "shortness of breath", "crushing or pressure sensation", "nausea"],
+      "escalate_to_Emergency_if": ["crushing pressure", "radiation to left arm or jaw", "diaphoresis", "prior MI history with same symptoms"]
+    },
+    {
+      "name": "Headache",
+      "possible_causes": ["tension headache", "migraine", "cluster headache", "hypertension", "meningitis", "subarachnoid hemorrhage", "sinusitis"],
+      "default_severity": "Low",
+      "red_flags": ["worst headache of life", "sudden thunderclap onset", "stiff neck", "fever", "neurological symptoms", "vision changes"],
+      "escalate_to_Emergency_if": ["sudden worst headache of life", "altered consciousness", "signs of stroke"]
+    },
+    {
+      "name": "Fever",
+      "possible_causes": ["viral infection", "bacterial infection", "COVID-19", "influenza", "urinary infection", "pneumonia"],
+      "default_severity": "Low",
+      "adult_thresholds": {
+        "Low": "below 100F",
+        "Medium": "100–102F",
+        "Severe": "above 103F",
+        "Urgent": "above 103F with altered mental status or rash"
+      },
+      "escalate_if_child_under_3_months": "Emergency",
+      "red_flags": ["rash", "stiff neck", "confusion", "difficulty breathing", "persistent vomiting"]
+    },
+    {
+      "name": "Abdominal Pain",
+      "possible_causes": ["appendicitis", "gallstones", "pancreatitis", "bowel obstruction", "ectopic pregnancy", "IBS", "gastroenteritis", "kidney stones"],
+      "default_severity": "Medium",
+      "red_flags": ["severe constant pain", "right lower quadrant pain", "rigid abdomen", "blood in stool", "vomiting blood"],
+      "escalate_to_Emergency_if": ["board-like rigid abdomen", "suspected internal bleeding", "vomiting blood"]
+    },
+    {
+      "name": "Difficulty Breathing / Shortness of Breath",
+      "possible_causes": ["asthma", "COPD exacerbation", "pneumonia", "heart failure", "pulmonary embolism", "anaphylaxis", "anxiety"],
+      "default_severity": "Urgent",
+      "red_flags": ["unable to speak full sentences", "blue lips or fingertips", "sitting upright to breathe", "use of accessory muscles"],
+      "escalate_to_Emergency_if": ["cyanosis", "loss of consciousness", "unable to speak"]
+    },
+    {
+      "name": "Back Pain",
+      "possible_causes": ["muscle strain", "herniated disc", "kidney infection", "kidney stones", "spinal fracture", "aortic aneurysm"],
+      "default_severity": "Low",
+      "red_flags": ["saddle anesthesia", "bowel/bladder dysfunction", "trauma", "cancer history", "pulsating pain"],
+      "escalate_to_Emergency_if": ["loss of bladder/bowel control", "suspected aortic aneurysm", "severe trauma"]
+    },
+    {
+      "name": "Allergic Reaction",
+      "possible_causes": ["food allergy", "medication allergy", "insect sting", "latex", "environmental"],
+      "default_severity": "Medium",
+      "red_flags": ["throat swelling", "difficulty breathing", "drop in blood pressure", "widespread hives with systemic symptoms"],
+      "escalate_to_Emergency_if": ["airway involvement", "anaphylaxis", "hypotension", "loss of consciousness"]
+    },
+    {
+      "name": "Stroke Symptoms",
+      "possible_causes": ["ischemic stroke", "hemorrhagic stroke", "TIA (mini-stroke)"],
+      "default_severity": "Emergency",
+      "FAST_criteria": ["Face drooping", "Arm weakness", "Speech difficulty", "Time to call emergency services"],
+      "note": "Always Emergency — time is critical for stroke treatment"
+    },
+    {
+      "name": "Dizziness / Vertigo",
+      "possible_causes": ["BPPV", "labyrinthitis", "Meniere's disease", "vestibular neuritis", "stroke", "orthostatic hypotension"],
+      "default_severity": "Low",
+      "red_flags": ["associated with neurological symptoms", "sudden severe onset", "headache", "falls"],
+      "escalate_to_Urgent_if": ["associated with one-sided weakness or speech difficulty", "worst ever episode"]
+    },
+    {
+      "name": "Nausea and Vomiting",
+      "possible_causes": ["gastroenteritis", "food poisoning", "migraine", "pregnancy", "bowel obstruction", "appendicitis", "inner ear"],
+      "default_severity": "Low",
+      "red_flags": ["blood in vomit", "severe dehydration", "severe abdominal pain", "vomiting after head injury"],
+      "escalate_if": ["persistent >24 hours with dehydration → Severe", "blood in vomit → Urgent"]
+    }
+  ],
+
+  "triage_questions": [
+    "What is your main symptom today?",
+    "How long have you had this symptom? (minutes, hours, days)",
+    "On a scale of 1–10, how severe is your pain or discomfort?",
+    "Are you having any difficulty breathing?",
+    "Do you have any chest pain or pressure?",
+    "Do you have a fever? If so, do you know your temperature?",
+    "Have you experienced any loss of consciousness or confusion?",
+    "Are you experiencing any neurological symptoms (vision changes, numbness, weakness)?",
+    "Are there any other symptoms accompanying your main complaint?",
+    "Have you taken any medications for this symptom?"
+  ]
+}

@@ -117,11 +117,10 @@ export default function Dashboard() {
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={load} className="btn-secondary text-sm py-1.5">
-            ↻ Refresh
-          </button>
-          <button onClick={() => navigate('/')} className="text-sm text-gray-400 hover:text-gray-600">
-            ← Home
+          <button onClick={load} className="btn-secondary text-sm py-1.5">↻ Refresh</button>
+          <button onClick={() => { localStorage.removeItem('staffToken'); localStorage.removeItem('staffRole'); localStorage.removeItem('staffName'); navigate('/login/receptionist') }}
+            className="text-sm text-red-400 hover:text-red-600 transition-colors">
+            Sign out
           </button>
         </div>
       </header>

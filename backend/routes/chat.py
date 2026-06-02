@@ -1,6 +1,7 @@
 import json
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException, status
+from google.genai import errors as genai_errors
 from sqlalchemy.orm import Session
 
 from database import get_db
@@ -90,7 +91,19 @@ def send_message(
     )
 
     # Get AI response
-    ai_text = get_ai_response(current_patient, history, body.content)
+    try:
+        ai_text = get_ai_response(current_patient, history, body.content)
+    except genai_errors.ClientError as e:
+        db.rollback()
+        if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
+            raise HTTPException(
+                status_code=429,
+                detail="AI service is rate-limited. Please wait a few seconds and try again.",
+            )
+        raise HTTPException(status_code=502, detail=f"AI service error: {str(e)[:200]}")
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=502, detail=f"AI service unavailable: {str(e)[:200]}")
 
     # Check for triage assessment
     assessment_data = parse_triage_assessment(ai_text)

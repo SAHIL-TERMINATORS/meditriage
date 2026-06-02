@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api'
+import Navbar from './Navbar'
 
 export default function Login() {
   const navigate = useNavigate()
@@ -26,57 +27,48 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-md">
-        <div className="text-center mb-6">
-          <div className="text-4xl mb-2">🏥</div>
-          <h1 className="text-2xl font-bold text-gray-900">Patient Login</h1>
-          <p className="text-gray-500 text-sm mt-1">Sign in to start your triage</p>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <Navbar />
+      <div className="flex items-center justify-center py-16 px-4">
+        <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-md">
+          <div className="text-center mb-6">
+            <div className="text-4xl mb-2">🧑‍⚕️</div>
+            <h1 className="text-2xl font-bold text-gray-900">Patient Login</h1>
+            <p className="text-gray-500 text-sm mt-1">Sign in to start your triage</p>
+          </div>
+
+          {error && (
+            <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 mb-4 text-sm">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input type="email" required className="input-field" placeholder="you@example.com"
+                value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <input type="password" required className="input-field" placeholder="••••••••"
+                value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} />
+            </div>
+            <button type="submit" disabled={loading} className="btn-primary w-full py-3">
+              {loading ? 'Signing in…' : 'Sign In'}
+            </button>
+          </form>
+
+          <div className="text-center mt-4 space-y-2">
+            <p className="text-sm text-gray-600">
+              New patient?{' '}
+              <Link to="/register/patient" className="text-blue-600 hover:underline font-medium">Register here</Link>
+            </p>
+            <p className="text-sm text-gray-400">
+              <Link to="/login" className="hover:underline">← Back to role selection</Link>
+            </p>
+          </div>
         </div>
-
-        {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 mb-4 text-sm">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-            <input
-              type="email"
-              required
-              className="input-field"
-              placeholder="you@example.com"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              className="input-field"
-              placeholder="••••••••"
-              value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
-            />
-          </div>
-          <button type="submit" disabled={loading} className="btn-primary w-full py-3">
-            {loading ? 'Signing in…' : 'Sign In'}
-          </button>
-        </form>
-
-        <p className="text-center text-sm text-gray-600 mt-4">
-          New patient?{' '}
-          <Link to="/register" className="text-blue-600 hover:underline font-medium">
-            Register here
-          </Link>
-        </p>
-        <p className="text-center text-sm text-gray-400 mt-2">
-          <Link to="/" className="hover:underline">← Back to home</Link>
-        </p>
       </div>
     </div>
   )

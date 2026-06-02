@@ -4,7 +4,49 @@ from typing import List, Optional
 from pydantic import BaseModel, EmailStr
 
 
-# ── Auth ──────────────────────────────────────────────────────────────────────
+# ── Staff ─────────────────────────────────────────────────────────────────────
+
+class StaffLogin(BaseModel):
+    username: str
+    password: str
+
+
+class StaffToken(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    staff_id: int
+    staff_name: str
+    role: str
+
+
+class StaffCreate(BaseModel):
+    name: str
+    username: str
+    email: EmailStr
+    password: str
+    role: str = "receptionist"  # "receptionist" | "admin"
+
+
+class StaffResponse(BaseModel):
+    id: int
+    name: str
+    username: str
+    email: str
+    role: str
+    is_active: bool
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class StaffUpdate(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    password: Optional[str] = None
+    is_active: Optional[bool] = None
+
+
+# ── Patient Auth ──────────────────────────────────────────────────────────────
 
 class PatientRegister(BaseModel):
     name: str
@@ -86,18 +128,13 @@ class AssessmentResponse(BaseModel):
     symptoms_identified: str
     rationale: str
     reviewed: bool
+    reviewed_at: Optional[datetime]
+    reviewed_by: Optional[StaffResponse]
     appointment_scheduled: bool
+    appointment_date: Optional[datetime]
+    appointment_notes: str
     receptionist_notes: str
     created_at: datetime
-
-    model_config = {"from_attributes": True}
-
-
-class CaseResponse(BaseModel):
-    session_id: int
-    patient: PatientResponse
-    assessment: AssessmentResponse
-    messages: List[MessageResponse] = []
 
     model_config = {"from_attributes": True}
 
@@ -105,4 +142,6 @@ class CaseResponse(BaseModel):
 class ReviewUpdate(BaseModel):
     reviewed: Optional[bool] = None
     appointment_scheduled: Optional[bool] = None
+    appointment_date: Optional[str] = None   # ISO datetime string from frontend
+    appointment_notes: Optional[str] = None
     receptionist_notes: Optional[str] = None

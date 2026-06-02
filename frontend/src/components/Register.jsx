@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api'
+import Navbar from './Navbar'
 
 const GENDERS = ['Male', 'Female', 'Non-binary', 'Prefer not to say']
 
@@ -38,7 +39,9 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <Navbar />
+    <div className="flex items-center justify-center p-4 py-10">
       <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-lg">
         <div className="text-center mb-6">
           <div className="text-4xl mb-2">📋</div>
@@ -134,9 +137,10 @@ export default function Register() {
 
         <p className="text-center text-sm text-gray-600 mt-4">
           Already registered?{' '}
-          <Link to="/login" className="text-blue-600 hover:underline font-medium">Sign in</Link>
+          <Link to="/login/patient" className="text-blue-600 hover:underline font-medium">Sign in</Link>
         </p>
       </div>
+    </div>
     </div>
   )
 }

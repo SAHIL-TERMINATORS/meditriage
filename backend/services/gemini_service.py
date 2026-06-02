@@ -2,11 +2,12 @@ import json
 import os
 import re
 
-import google.generativeai as genai
+from google import genai
+from google.genai import types
 
 from config import GEMINI_API_KEY, GEMINI_MODEL
 
-genai.configure(api_key=GEMINI_API_KEY)
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 SEVERITY_LEVELS = ["Low", "Medium", "Severe", "Urgent", "Emergency"]
 
@@ -26,8 +27,8 @@ def _build_system_prompt(patient) -> str:
     kb = _load_knowledge_base()
 
     conditions = patient.existing_conditions or "None"
-    history = patient.medical_history or "None"
-    allergies = patient.allergies or "None"
+    history    = patient.medical_history or "None"
+    allergies  = patient.allergies or "None"
     medications = patient.current_medications or "None"
 
     emergency_signs = "\n".join(f"- {s}" for s in kb["emergency_warning_signs"][:10])
@@ -99,19 +100,27 @@ def get_ai_response(patient, conversation_history: list, new_message: str) -> st
     """Send a new patient message to Gemini and return the AI response."""
     system_prompt = _build_system_prompt(patient)
 
-    model = genai.GenerativeModel(
-        model_name=GEMINI_MODEL,
-        system_instruction=system_prompt,
-    )
-
-    # Build alternating user/model history from DB messages
+    # Build conversation history as Content objects
     history = []
     for msg in conversation_history:
         role = "user" if msg.role == "patient" else "model"
-        history.append({"role": role, "parts": [msg.content]})
+        history.append(
+            types.Content(role=role, parts=[types.Part(text=msg.content)])
+        )
 
-    chat = model.start_chat(history=history)
-    response = chat.send_message(new_message)
+    # Add the new patient message
+    history.append(
+        types.Content(role="user", parts=[types.Part(text=new_message)])
+    )
+
+    response = client.models.generate_content(
+        model=GEMINI_MODEL,
+        contents=history,
+        config=types.GenerateContentConfig(
+            system_instruction=system_prompt,
+            temperature=0.7,
+        ),
+    )
     return response.text
 
 

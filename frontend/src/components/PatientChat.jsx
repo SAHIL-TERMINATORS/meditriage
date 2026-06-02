@@ -146,8 +146,13 @@ export default function PatientChat() {
         setComplete(true)
       }
     } catch (err) {
-      setError(err.message)
+      const isRateLimit = err.message.includes('rate-limit') || err.message.includes('429')
+      setError(isRateLimit
+        ? 'The AI is busy — please wait a few seconds and try again.'
+        : err.message
+      )
       setMessages(prev => prev.filter(m => m.id !== optimistic.id))
+      setInput(text) // restore input so user can resend
     } finally {
       setTyping(false)
       inputRef.current?.focus()

@@ -16,6 +16,8 @@ backend/*.db
 # Environment
 .env
 backend/.env
+frontend/.env
+frontend/.env.local
 
 # Node
 node_modules/

@@ -25,7 +25,7 @@ services:
       - key: SECRET_KEY
         generateValue: true   # auto-generated secure random string
       - key: FRONTEND_URL
-        value: https://meditriage-frontend.onrender.com
+        value: https://meditriage-1.onrender.com
 
   # ── Frontend (React/Vite static site) ─────────────────────────────────────
   - type: static

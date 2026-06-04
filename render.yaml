@@ -36,7 +36,7 @@ services:
     plan: free
     envVars:
       - key: VITE_API_URL
-        value: https://meditriage-backend.onrender.com/api
+        value: https://meditriage-kin1.onrender.com/api
     routes:
       - type: rewrite
         source: /*

@@ -67,14 +67,16 @@ app = FastAPI(
     version="2.0.0",
 )
 
+import os as _os
+
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://localhost:3000",
+    "https://meditriage-1.onrender.com",
 ]
-# Allow Render frontend URL via env var
-import os as _os
+# Allow additional frontend URL via env var
 _frontend_url = _os.getenv("FRONTEND_URL", "")
-if _frontend_url:
+if _frontend_url and _frontend_url not in ALLOWED_ORIGINS:
     ALLOWED_ORIGINS.append(_frontend_url)
 
 app.add_middleware(
